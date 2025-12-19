@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 3D Мультиплеерный Шутер</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+</head>
+<body>
+    <div id="loadingScreen">
+        <div class="loader">
+            <div class="spinner"></div>
+            <h2>Загрузка 3D шутера...</h2>
+            <p id="loadingText">Подключение к серверу</p>
+        </div>
+    </div>
+
+    <div id="gameContainer">
+        <div id="hud">
+            <div class="hud-left">
+                <div class="health-bar">
+                    <div class="health-fill" id="healthFill"></div>
+                    <span id="healthText">100 HP</span>
+                </div>
+                <div class="ammo" id="ammo">∞</div>
+            </div>
+            
+            <div class="hud-center">
+                <div class="crosshair"></div>
+                <div id="killFeed"></div>
+            </div>
+            
+            <div class="hud-right">
+                <div class="stats">
+                    <div>Убийств: <span id="kills">0</span></div>
+                    <div>Смертей: <span id="deaths">0</span></div>
+                    <div>Игроков: <span id="playerCount">1</span></div>
+                </div>
+                <div class="scoreboard-toggle" onclick="toggleScoreboard()">
+                    📊 Таблица
+                </div>
+            </div>
+        </div>
+
+        <div id="scoreboard" style="display: none;">
+            <h3>🏆 Статистика игроков</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Игрок</th>
+                        <th>Убийств</th>
+                        <th>Смертей</th>
+                        <th>Здоровье</th>
+                    </tr>
+                </thead>
+                <tbody id="scoreboardBody"></tbody>
+            </table>
+            <button onclick="toggleScoreboard()">Закрыть</button>
+        </div>
+
+        <div id="startScreen">
+            <h1>🎮 3D ШУТЕР</h1>
+            <div class="controls">
+                <h3>Управление:</h3>
+                <p>WASD - Движение</p>
+                <p>Мышь - Взгляд</p>
+                <p>ЛКМ - Стрельба</p>
+                <p>Пробел - Прыжок</p>
+                <p>Tab - Таблица результатов</p>
+                <p>ESC - Выход из игры</p>
+            </div>
+            <button id="startButton" onclick="startGame()">НАЧАТЬ ИГРУ</button>
+            <div id="serverInfo">
+                <p>Сервер: <span id="serverStatus">Ожидание...</span></p>
+                <p>Игроков онлайн: <span id="onlineCount">0</span></p>
+            </div>
+        </div>
+
+        <div id="ui">
+            <div id="chat">
+                <div id="messages"></div>
+                <input type="text" id="chatInput" placeholder="Напишите сообщение... (Enter)">
+            </div>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>
